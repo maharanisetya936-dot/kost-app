@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Laporan Bulanan - {{ bulan }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .header { text-align: center; margin-bottom: 30px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .footer { margin-top: 30px; text-align: center; }
+        @media print { .no-print { display: none; } }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h2>LAPORAN PEMBAYARAN BULANAN</h2>
+        <h3>KOST SEJAHTERA</h3>
+        <p>Periode: {{ bulan }}</p>
+    </div>
+    <table>
+        <thead>
+            <tr><th>No.</th><th>Nama Penyewa</th><th>Kamar</th><th>Harga Sewa</th><th>Status Bayar</th><th>Jumlah Dibayar</th></tr>
+        </thead>
+        <tbody>
+            {% for py in penyewaList %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ py.nama }}</td>
+                <td>{{ py.nomor_kamar }}</td>
+                <td>Rp {{ '{:,.0f}'.format(py.harga_bulanan).replace(',', '.') }}</td>
+                <td>{{ py.status_bayar }}</td>
+                <td>Rp {{ '{:,.0f}'.format(py.jumlah_bayar).replace(',', '.') }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <div class="footer">
+        <p>Dicetak pada: {{ now if now else datetime.now().strftime('%d-%m-%Y %H:%M:%S') }}</p>
+    </div>
+    <div class="no-print" style="text-align:center; margin-top:20px;">
+        <button onclick="window.print();">Cetak Laporan</button>
+    </div>
+    <script>window.onload = () => { window.print(); }</script>
+</body>
+</html>

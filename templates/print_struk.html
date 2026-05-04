@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Struk Pembayaran - Kost Sejahtera</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Courier New', 'Segoe UI', monospace;
+            background: #e0e0e0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        /* Container struk */
+        .struk {
+            max-width: 400px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        /* Header dengan logo */
+        .header {
+            background: #0066b3; /* Biru Brimo */
+            padding: 20px;
+            text-align: center;
+            color: white;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+        .logo-area img {
+            height: 50px;
+            width: auto;
+            background: white;
+            padding: 5px;
+            border-radius: 10px;
+        }
+        .nama-kost {
+            font-size: 1.4rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        .tagline {
+            font-size: 0.7rem;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+        /* Body struk */
+        .body-struk {
+            padding: 20px;
+            background: white;
+        }
+        .info-transaksi {
+            background: #f5f7fa;
+            padding: 12px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border-left: 4px solid #0066b3;
+        }
+        .info-transaksi p {
+            margin: 5px 0;
+            font-size: 0.85rem;
+        }
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            border-bottom: 1px dashed #ddd;
+            padding-bottom: 8px;
+        }
+        .label {
+            font-weight: bold;
+            color: #555;
+        }
+        .value {
+            font-weight: 600;
+            color: #222;
+        }
+        .total {
+            font-size: 1.2rem;
+            font-weight: bold;
+            background: #e9f0f9;
+            padding: 12px;
+            border-radius: 12px;
+            margin-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .total .label {
+            font-size: 1rem;
+        }
+        .total .value {
+            font-size: 1.3rem;
+            color: #0066b3;
+        }
+        /* QR code palsu atau keterangan digital */
+        .digital-stamp {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 0.7rem;
+            color: #777;
+            border-top: 1px dashed #ccc;
+            padding-top: 15px;
+        }
+        .footer {
+            background: #f9f9f9;
+            padding: 15px;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #777;
+            border-top: 1px solid #eee;
+        }
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+                margin: 0;
+            }
+            .struk {
+                box-shadow: none;
+                border-radius: 0;
+                max-width: 100%;
+            }
+            .no-print {
+                display: none;
+            }
+        }
+        /* Tombol cetak (tidak muncul di print) */
+        .print-btn {
+            margin: 20px auto;
+            text-align: center;
+        }
+        .print-btn button {
+            background: #0066b3;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .print-btn button:hover {
+            background: #004b8a;
+        }
+    </style>
+</head>
+<body>
+    <div class="struk">
+        <div class="header">
+            <div class="logo-area">
+                <!-- Ganti path logo sesuai dengan file logo kost Anda -->
+                <img src="{{ url_for('static', filename='img/logo_kost.png') }}" alt="Logo Kost" onerror="this.style.display='none'">
+                <span class="nama-kost">KOST SEJAHTERA</span>
+            </div>
+            <div class="tagline">Bukti Transaksi Digital</div>
+        </div>
+
+        <div class="body-struk">
+            <div class="info-transaksi">
+                <p><strong>Kode Transaksi:</strong> #KST{{ pembayaran.id }}</p>
+                <p><strong>Tanggal & Waktu:</strong> {{ pembayaran.tanggal_bayar }} {{ now if now else datetime.now().strftime('%H:%M:%S') }}</p>
+                <p><strong>Metode Pembayaran:</strong> {{ pembayaran.metode|upper }}</p>
+            </div>
+
+            <div class="detail-item">
+                <span class="label">Nama Penyewa</span>
+                <span class="value">{{ pembayaran.nama_penyewa }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="label">No. Kamar</span>
+                <span class="value">{{ pembayaran.nomor_kamar }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="label">Periode Sewa</span>
+                <span class="value">{{ pembayaran.bulan }}</span>
+            </div>
+            {% if pembayaran.keterangan %}
+            <div class="detail-item">
+                <span class="label">Keterangan</span>
+                <span class="value">{{ pembayaran.keterangan }}</span>
+            </div>
+            {% endif %}
+
+            <div class="total">
+                <span class="label">TOTAL BAYAR</span>
+                <span class="value">Rp {{ '{:,.0f}'.format(pembayaran.jumlah).replace(',', '.') }}</span>
+            </div>
+
+            <div class="digital-stamp">
+                <i class="fas fa-check-circle"></i> Status: LUNAS<br>
+                <small>Terima kasih telah melakukan pembayaran tepat waktu.</small>
+            </div>
+        </div>
+
+        <div class="footer">
+            KOST SEJAHTERA<br>
+           Jl. Wana Bakti II No.7, Mulyojati, Kec. Metro Bar., Kota Metro, Lampung 34123, Kota | Telp: 0853-5300-6660<br>
+            *Simpan struk ini sebagai bukti pembayaran resmi*
+        </div>
+    </div>
+
+    <div class="print-btn no-print">
+        <button onclick="window.print();"><i class="fas fa-print"></i> Cetak Struk</button>
+    </div>
+
+    <script>
+        window.onload = function() {
+            // Bisa otomatis cetak jika diinginkan, tapi biarkan manual
+            // window.print();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+body {
+    font-size: 0.9rem;
+    background-color: #f8f9fc;
+    padding-top: 56px; /* Tinggi navbar fixed */
+}
+
+/* Untuk main content agar tidak terlalu lebar di desktop */
+.main-content {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Kartu dasbor di mobile */
+.card-dashboard {
+    border-radius: 10px;
+    border-left: 5px solid;
+    transition: 0.3s;
+    margin-bottom: 1rem;
+}
+.card-dashboard:hover {
+    transform: translateY(-5px);
+}
+
+/* Tabel responsif - sudah pakai class bawaan Bootstrap */
+.table-responsive {
+    margin-top: 20px;
+}
+
+/* Tombol aksi di tabel agar rapi di mobile */
+.btn-sm-action {
+    margin: 2px;
+    font-size: 0.75rem;
+    padding: 0.2rem 0.4rem;
+}
+
+/* Untuk form di mobile, buat input full width */
+@media (max-width: 768px) {
+    .row .col-md-3, .row .col-md-2, .row .col-md-1 {
+        margin-bottom: 0.5rem;
+    }
+    .btn {
+        width: 100%;
+        margin-top: 0.25rem;
+    }
+    .table td, .table th {
+        padding: 0.5rem;
+        font-size: 0.8rem;
+    }
+    .badge {
+        font-size: 0.7rem;
+    }
+    h1, .h1, h2, .h2 {
+        font-size: 1.5rem;
+    }
+    /* Sidebar tidak dipakai di sini, tapi amankan */
+    .sidebar {
+        display: none;
+    }
+}
+
+/* Ukuran tablet */
+@media (min-width: 769px) and (max-width: 992px) {
+    .btn {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.8rem;
+    }
+}
+
+/* Print tetap sama */
+@media print {
+    .navbar, .btn, .no-print, .container-fluid > .row > .col-md-2, .fixed-top {
+        display: none !important;
+    }
+    body {
+        padding: 0;
+        margin: 0;
+    }
+    main {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+}

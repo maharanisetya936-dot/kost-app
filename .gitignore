@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.env
+venv/
+.venv/
+kost.db  # File database SQLite (opsional, karena bisa di-ignore)
